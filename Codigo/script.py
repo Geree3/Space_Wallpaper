@@ -4,7 +4,15 @@ import random
 import math
 from PIL import Image, ImageDraw
 from screeninfo import get_monitors
-from skyfield.api import load
+from skyfield import almanac
+from skyfield.api import N, S, E, W, load, wgs84
+
+#Variables de almanac
+ts = load.timescale()
+eph = load('de421.bsp') #de421 es una tabla de ephemeris específica, en este caso de 1900 a 2050
+sun = eph['sun']
+location = wgs84.latlon(-31.534841344470045 * N, -68.53824209728018 * W) #Localización de la plaza españa
+observer = eph['earth'] + location 
 
 screenSize = 0
 
@@ -35,6 +43,16 @@ print(seed)
 rng = random.Random(seed)
 
 hue = rng.randrange(360)
+
+t0 = load.timescale().now()
+
+t, y = almanac.find_risings(observer, eph['Mars'], t0, t0 + 1.0)
+
+print(f"Next Mars rise: {t.utc_iso()}")
+
+t, y = almanac.find_settings(observer, eph['Mars'], t0, t0 + 1.0)
+
+print(f"Next Mars set: {t.utc_iso()}")
 
 """
 def colour(hue_shift, saturation, brightness):
