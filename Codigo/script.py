@@ -46,13 +46,11 @@ hue = rng.randrange(360)
 
 t0 = load.timescale().now()
 
-t, y = almanac.find_risings(observer, eph['Mars'], t0, t0 + 1.0)
+apparent = observer.at(t0).observe(eph['saturn barycenter']).apparent()
+alt, az, distance = apparent.altaz()
 
-print(f"Next Mars rise: {t.utc_iso()}")
-
-t, y = almanac.find_settings(observer, eph['Mars'], t0, t0 + 1.0)
-
-print(f"Next Mars set: {t.utc_iso()}")
+print(f"Altura de Venus: {alt.degrees} grados")
+print(f"altitud: {alt.degrees}, azimuth: {az.degrees}, distancia: {distance.km}")
 
 """
 def colour(hue_shift, saturation, brightness):
