@@ -14,9 +14,12 @@ for m in get_monitors():
 
 print(screenSize)
 
+#Lista de colores dados por la pallete "SLSO8" de la pagina lospec
 hex_list = ["0d2b45", "203c56", "544e68", "8d697a", "d08159", "ffaa5e", "ffd4a3", "ffecd6"]
 
+#Convierte hex a rgb jeje
 def hextorgb(hex):
+    #Le podes ingresar una base a la funcion int(), y devuelve un valor base 10
     r = int(hex[0:2], 16)
     g = int(hex[2:4], 16)
     b = int(hex[4:6], 16)
@@ -24,8 +27,6 @@ def hextorgb(hex):
     return r, g, b
 
 colour_list = [hextorgb(hex) for hex in hex_list]
-
-print(colour_list)
 
 ##sys.argv[0] agarra la primer palabra ingresada cuando se ejecuta el script :O
 seed = int(sys.argv[1]) if len(sys.argv) > 1 else random.randrange(1_000_000)
